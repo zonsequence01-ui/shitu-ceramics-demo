@@ -136,7 +136,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--paper-100);
   text-align: center;
   font-size: var(--step-caption);
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   padding: 0.35rem var(--gutter);
   line-height: 1.6;
 }
@@ -547,10 +547,36 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero-media img { aspect-ratio: 5 / 4; object-position: 50% 45%; }
 }
 @media (max-width: 23.5rem) {
-  .hero-facts dd { font-size: 0.9375rem; }
+  .hero-facts { grid-template-columns: 1fr; gap: 0; }
+  .hero-facts > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .hero-facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .hero-facts dd { font-size: 0.9375rem; margin-top: 0; }
   .hero-lead { font-size: 1rem; }
   .hero-facts { margin-top: var(--space-5); }
   .hero-actions { margin-top: var(--space-4); }
 }
 
 .nowrap { white-space: nowrap; }
+
+@media (min-width: 60rem) {
+  .gallery-tall picture {
+    position: relative;
+    display: block;
+    min-height: 0;
+    height: 100%;
+  }
+  .gallery-tall img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
